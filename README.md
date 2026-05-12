@@ -130,6 +130,16 @@ The [Containerfile](./Containerfile) defines the operations used to customize th
 
 The [build.sh](./build_files/build.sh) file is called from your Containerfile. It is the best place to install new packages or make any other customization to your system. There are customization examples contained within it for your perusal.
 
+## Nix
+
+This image prepares `/nix` as a mount point so Nix can be installed later at runtime on an ostree-based system.
+
+To install Nix after rebasing to the image, use the Determinate installer with the ostree planner:
+
+```bash
+curl -fsSL https://install.determinate.systems/nix | sh -s -- install ostree
+```
+
 ## build.yml
 
 The [build.yml](./.github/workflows/build.yml) Github Actions workflow creates your custom OCI image and publishes it to the Github Container Registry (GHCR). By default, the image name will match the Github repository name. There are several environment variables at the start of the workflow which may be of interest to change.
